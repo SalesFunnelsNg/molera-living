@@ -1,0 +1,38 @@
+/*
+Theme Name: MOLERA LIVING
+Theme URI: https://moleraliving.com
+Author: SalesFunnels Digital
+Description: Bespoke block theme for MOLERA LIVING — a premium interior design, portfolio and commerce experience.
+Version: 1.0.0
+Requires at least: 6.6
+Requires PHP: 8.1
+Text Domain: molera-living
+Tags: full-site-editing, block-patterns, wide-blocks, e-commerce
+*/
+
+:root {
+  --ml-transition: 220ms cubic-bezier(.2,.7,.2,1);
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+}
+
+a {
+  text-underline-offset: .2em;
+  transition: opacity var(--ml-transition), color var(--ml-transition);
+}
+
+a:hover {
+  opacity: .72;
+}
+
+::selection {
+  background: #2c2722;
+  color: #f8f5ef;
+}
