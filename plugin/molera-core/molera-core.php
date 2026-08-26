@@ -158,7 +158,11 @@ function molera_core_handle_consultation(): void {
         ! isset( $_POST['molera_consultation_nonce'] ) ||
         ! wp_verify_nonce( sanitize_text_field( wp_unslash( $_POST['molera_consultation_nonce'] ) ), 'molera_consultation' )
     ) {
-        wp_die( esc_html__( 'Invalid consultation request.', 'molera-core' ), 403 );
+        wp_die(
+            esc_html__( 'Invalid consultation request.', 'molera-core' ),
+            esc_html__( 'Invalid Request', 'molera-core' ),
+            array( 'response' => 403 )
+        );
     }
 
     if ( ! empty( $_POST['website'] ) ) {
