@@ -9,6 +9,8 @@ if ( ! defined( 'ABSPATH' ) ) {
     exit;
 }
 
+define( 'MOLERA_LIVING_RELEASE', '1.1.2' );
+
 function molera_living_setup(): void {
     add_theme_support( 'wp-block-styles' );
     add_theme_support( 'align-wide' );
@@ -20,20 +22,25 @@ function molera_living_setup(): void {
 add_action( 'after_setup_theme', 'molera_living_setup' );
 
 function molera_living_assets(): void {
-    $theme = wp_get_theme();
-
     wp_enqueue_style(
         'molera-living',
         get_stylesheet_uri(),
         array(),
-        $theme->get( 'Version' )
+        MOLERA_LIVING_RELEASE
+    );
+
+    wp_enqueue_style(
+        'molera-living-brand-polish',
+        get_template_directory_uri() . '/assets/css/brand-polish.css',
+        array( 'molera-living' ),
+        MOLERA_LIVING_RELEASE
     );
 
     wp_enqueue_script(
         'molera-living-navigation',
         get_template_directory_uri() . '/assets/js/navigation.js',
         array(),
-        $theme->get( 'Version' ),
+        MOLERA_LIVING_RELEASE,
         true
     );
 }
