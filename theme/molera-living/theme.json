@@ -10,14 +10,14 @@
     "color": {
       "defaultPalette": false,
       "palette": [
-        { "slug": "canvas", "name": "Warm Ivory", "color": "#F8F5EF" },
-        { "slug": "surface", "name": "Soft Cream", "color": "#F1ECE3" },
-        { "slug": "greige", "name": "Greige", "color": "#D8D0C3" },
-        { "slug": "stone", "name": "Warm Stone", "color": "#B9AE9E" },
-        { "slug": "earth", "name": "Deep Earth", "color": "#5A4636" },
-        { "slug": "gold", "name": "Antique Gold", "color": "#A88A57" },
-        { "slug": "charcoal", "name": "Warm Charcoal", "color": "#4A4540" },
-        { "slug": "ink", "name": "Near Black", "color": "#1B1917" },
+        { "slug": "canvas", "name": "Soft Ivory", "color": "#F7F2E8" },
+        { "slug": "surface", "name": "Signature Beige", "color": "#EDE4D5" },
+        { "slug": "greige", "name": "Warm Greige", "color": "#D7CFBF" },
+        { "slug": "stone", "name": "Warm Stone", "color": "#B9B19F" },
+        { "slug": "earth", "name": "Deep Olive", "color": "#4F5745" },
+        { "slug": "gold", "name": "Soft Olive", "color": "#7D876C" },
+        { "slug": "charcoal", "name": "Soft Charcoal", "color": "#555148" },
+        { "slug": "ink", "name": "Deep Neutral", "color": "#25231F" },
         { "slug": "white", "name": "White", "color": "#FFFFFF" }
       ]
     },
@@ -87,7 +87,7 @@
       },
       "button": {
         "color": {
-          "background": "var:preset|color|ink",
+          "background": "var:preset|color|earth",
           "text": "var:preset|color|white"
         },
         "border": { "radius": "999px" },
