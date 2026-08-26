@@ -28,6 +28,14 @@ function molera_living_assets(): void {
         array(),
         $theme->get( 'Version' )
     );
+
+    wp_enqueue_script(
+        'molera-living-navigation',
+        get_template_directory_uri() . '/assets/js/navigation.js',
+        array(),
+        $theme->get( 'Version' ),
+        true
+    );
 }
 add_action( 'wp_enqueue_scripts', 'molera_living_assets' );
 
