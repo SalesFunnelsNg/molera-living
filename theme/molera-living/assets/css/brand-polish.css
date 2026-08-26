@@ -128,7 +128,8 @@ body.admin-bar header.wp-block-template-part { top: 46px; }
 .ml-site-footer {
   background: var(--ml-brand-olive-dark) !important;
 }
-.ml-site-footer .has-stone-color { color: #E7DECF !important; }
+.ml-site-footer .has-stone-color,
+.ml-site-footer .has-surface-color { color: #E7DECF !important; }
 .ml-site-footer .ml-footer-label { color: #D6CCBA !important; }
 .ml-site-footer .ml-footer-rule { background: rgba(237,228,213,.34) !important; }
 .ml-site-footer .wp-block-button__link {
@@ -144,15 +145,20 @@ body.admin-bar header.wp-block-template-part { top: 46px; }
 .ml-palette-olive { background:#4F5745; color:#fff; }
 .ml-palette-charcoal { background:#555148; color:#fff; }
 
-@media (max-width: 980px) {
+/* Keep the floating treatment only where the desktop nav has room. */
+@media (max-width: 1180px) {
   header.wp-block-template-part {
     width: calc(100% - 1.25rem);
     top: 10px;
     margin-top: 10px !important;
     border-radius: 16px;
   }
-  body.admin-bar header.wp-block-template-part { top: 56px; }
+  body.admin-bar header.wp-block-template-part { top: 42px; }
   .ml-site-header { border-radius: 16px; }
+}
+
+@media (max-width: 980px) {
+  body.admin-bar header.wp-block-template-part { top: 56px; }
   .ml-hero {
     padding-top: 1.6rem !important;
     padding-bottom: 2.5rem !important;
