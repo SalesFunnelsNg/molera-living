@@ -1,0 +1,34 @@
+# OS / editor
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+
+# WordPress runtime / secrets
+wp-config.php
+*.sql
+*.sql.gz
+*.log
+.env
+.env.*
+
+# Credentials and keys
+*.pem
+*.key
+*.crt
+
+# Dependencies / build output
+node_modules/
+vendor/
+dist/
+build/
+.cache/
+
+# Uploads and generated media
+wp-content/uploads/
+
+# Local artifacts
+*.zip
+*.tar.gz
+*.bak
+*.tmp
