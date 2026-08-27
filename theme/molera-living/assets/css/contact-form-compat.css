@@ -5,7 +5,7 @@
  * - MOLERA Core 1.1.0 renders labels directly inside .ml-form-grid.
  * - MOLERA Core 1.1.1 renders four .ml-form-row wrappers inside .ml-form-grid.
  * Earlier theme releases alternated between styling one structure or the other.
- * This compatibility layer supports both structures without changing field order.
+ * This layer supports both structures without relying on :has() or display:contents.
  */
 
 .ml-contact-layout .wp-block-shortcode,
@@ -26,23 +26,19 @@
   align-items: start !important;
 }
 
-/* Current/core-1.1.1 markup: keep each semantic pair together. */
-.ml-contact-layout .ml-form-grid:has(> .ml-form-row) {
-  display: block !important;
-}
-
+/*
+ * Core 1.1.1 markup: every .ml-form-row spans the parent grid and is itself
+ * a two-column grid. This preserves pairing and never changes field order.
+ */
 .ml-contact-layout .ml-form-row {
   display: grid !important;
   grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+  grid-column: 1 / -1 !important;
   column-gap: clamp(1rem, 1.8vw, 1.4rem) !important;
   row-gap: 0 !important;
   width: 100% !important;
-  margin: 0 0 1.05rem !important;
+  margin: 0 !important;
   align-items: start !important;
-}
-
-.ml-contact-layout .ml-form-row:last-child {
-  margin-bottom: 0 !important;
 }
 
 /* Normalize both markup variants. */
@@ -86,7 +82,7 @@
   display: block !important;
   width: 100% !important;
   max-width: none !important;
-  margin: 1.15rem 0 0 !important;
+  margin: 1.05rem 0 0 !important;
   padding: 0 !important;
 }
 
@@ -95,7 +91,7 @@
 }
 
 .ml-contact-layout .ml-form-submit {
-  margin: 1.1rem 0 0 !important;
+  margin: 1.05rem 0 0 !important;
 }
 
 .ml-contact-layout .ml-form-note {
@@ -110,25 +106,23 @@
     row-gap: .95rem !important;
   }
 
-  .ml-contact-layout .ml-form-grid:has(> .ml-form-row) {
-    display: block !important;
-  }
-
   .ml-contact-layout .ml-form-row {
     grid-template-columns: 1fr !important;
+    grid-column: 1 / -1 !important;
     column-gap: 0 !important;
     row-gap: .95rem !important;
-    margin: 0 0 .95rem !important;
-  }
-
-  .ml-contact-layout .ml-form-row:last-child {
-    margin-bottom: 0 !important;
+    margin: 0 !important;
   }
 
   .ml-contact-layout .ml-form-grid > label,
   .ml-contact-layout .ml-form-row > label,
   .ml-contact-layout .ml-form-field {
     margin: 0 !important;
+  }
+
+  .ml-contact-layout .ml-consultation-form label > span {
+    min-height: 0 !important;
+    margin-bottom: .42rem !important;
   }
 
   .ml-contact-layout .ml-form-message {
