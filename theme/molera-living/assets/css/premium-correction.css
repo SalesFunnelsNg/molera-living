@@ -1,0 +1,183 @@
+/* MOLERA LIVING V1.1.4 — premium layout correction */
+
+:root {
+  --ml-floating-header-depth: 140px;
+  --ml-footer-max: 1360px;
+}
+
+/* Let the first hero visually extend behind the floating header. */
+.ml-main {
+  overflow: visible !important;
+}
+
+.ml-page-hero,
+.ml-hero {
+  position: relative;
+  isolation: isolate;
+}
+
+.ml-page-hero::before,
+.ml-hero::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: calc(-1 * var(--ml-floating-header-depth));
+  height: var(--ml-floating-header-depth);
+  background: inherit;
+  pointer-events: none;
+  z-index: 0;
+}
+
+.ml-page-hero > *,
+.ml-hero > * {
+  position: relative;
+  z-index: 1;
+}
+
+/* Remove the visual seam at the hero start. */
+.ml-page-hero {
+  border-top: 0 !important;
+  box-shadow: none !important;
+}
+
+/* Contact already had the intended seamless treatment; keep it consistent. */
+.ml-page-hero--contact::before {
+  background: inherit;
+}
+
+/* Floating header remains a fully rounded pill. */
+header.wp-block-template-part,
+.ml-site-header {
+  border-radius: 9999px !important;
+}
+
+/* Explicit consultation rows: two fields per row on desktop. */
+.ml-contact-layout .ml-consultation-form {
+  width: 100% !important;
+  max-width: none !important;
+}
+
+.ml-contact-layout .ml-form-grid {
+  display: block !important;
+  width: 100% !important;
+  max-width: none !important;
+}
+
+.ml-contact-layout .ml-form-row {
+  display: grid !important;
+  grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+  column-gap: clamp(1.1rem, 2vw, 1.5rem) !important;
+  row-gap: 1rem !important;
+  width: 100% !important;
+  margin: 0 0 1rem !important;
+}
+
+.ml-contact-layout .ml-form-row:last-child {
+  margin-bottom: 0 !important;
+}
+
+.ml-contact-layout .ml-form-field {
+  display: block !important;
+  width: 100% !important;
+  min-width: 0 !important;
+  max-width: none !important;
+  margin: 0 !important;
+}
+
+.ml-contact-layout .ml-form-field input,
+.ml-contact-layout .ml-form-field select,
+.ml-contact-layout .ml-form-message textarea {
+  width: 100% !important;
+  max-width: none !important;
+  box-sizing: border-box !important;
+}
+
+.ml-contact-layout .ml-form-message {
+  display: block !important;
+  width: 100% !important;
+  margin-top: 1.2rem !important;
+}
+
+/* Wider, calmer footer composition. */
+.ml-site-footer > .wp-block-group.alignwide {
+  width: min(92vw, var(--ml-footer-max)) !important;
+  max-width: var(--ml-footer-max) !important;
+  margin-inline: auto !important;
+}
+
+@media (min-width: 1024px) {
+  .ml-site-footer .ml-footer-grid {
+    display: grid !important;
+    grid-template-columns: minmax(0, 1.45fr) minmax(150px, .55fr) minmax(240px, .85fr) !important;
+    gap: clamp(2.5rem, 5vw, 5.5rem) !important;
+    align-items: start !important;
+  }
+
+  .ml-site-footer .ml-footer-grid > .wp-block-column {
+    width: auto !important;
+    max-width: none !important;
+    flex: none !important;
+    flex-basis: auto !important;
+    min-width: 0 !important;
+  }
+
+  .ml-site-footer .ml-footer-heading.has-2-xl-font-size {
+    max-width: 13ch !important;
+    font-size: clamp(1.8rem, 2.2vw, 2.45rem) !important;
+    line-height: 1.02 !important;
+  }
+}
+
+/* Make the footer consultation CTA unmistakable. */
+body .ml-site-footer .ml-footer-button .wp-block-button__link {
+  background: #F7F2E8 !important;
+  color: #4F5745 !important;
+  border: 1px solid #F7F2E8 !important;
+  border-radius: 9999px !important;
+  box-shadow: 0 8px 24px rgba(25, 30, 22, .16) !important;
+  opacity: 1 !important;
+}
+
+body .ml-site-footer .ml-footer-button .wp-block-button__link:hover,
+body .ml-site-footer .ml-footer-button .wp-block-button__link:focus-visible {
+  background: #FFFFFF !important;
+  color: #3F4738 !important;
+  border-color: #FFFFFF !important;
+  opacity: 1 !important;
+}
+
+@media (max-width: 980px) {
+  :root {
+    --ml-floating-header-depth: 118px;
+  }
+
+  .ml-site-footer > .wp-block-group.alignwide {
+    width: min(94vw, var(--ml-footer-max)) !important;
+  }
+
+  .ml-contact-layout .ml-form-row {
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+  }
+}
+
+@media (max-width: 720px) {
+  :root {
+    --ml-floating-header-depth: 96px;
+  }
+
+  .ml-page-hero::before,
+  .ml-hero::before {
+    top: calc(-1 * var(--ml-floating-header-depth));
+    height: var(--ml-floating-header-depth);
+  }
+
+  .ml-contact-layout .ml-form-row {
+    grid-template-columns: 1fr !important;
+    gap: .9rem !important;
+  }
+
+  .ml-site-footer > .wp-block-group.alignwide {
+    width: min(92vw, var(--ml-footer-max)) !important;
+  }
+}
