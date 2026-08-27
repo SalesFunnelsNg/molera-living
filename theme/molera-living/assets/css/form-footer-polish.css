@@ -1,0 +1,162 @@
+/* MOLERA LIVING V1.1.5 — form + footer hardening */
+
+/*
+ * Contact form compatibility layer.
+ * Supports both the original direct-label markup and the newer explicit
+ * .ml-form-row markup, so desktop remains two columns regardless of which
+ * MOLERA Core point release is active on staging.
+ */
+.ml-contact-layout .wp-block-shortcode,
+.ml-contact-layout .ml-consultation-form,
+.ml-contact-layout .ml-form-grid {
+  width: 100% !important;
+  max-width: none !important;
+  min-width: 0 !important;
+}
+
+.ml-contact-layout .ml-form-grid {
+  display: grid !important;
+  grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+  column-gap: clamp(1rem, 1.8vw, 1.4rem) !important;
+  row-gap: 1.05rem !important;
+  align-items: start !important;
+}
+
+/* Newer plugin markup: flatten rows into the parent grid. */
+.ml-contact-layout .ml-form-row {
+  display: contents !important;
+}
+
+/* Both legacy and current field wrappers participate identically. */
+.ml-contact-layout .ml-form-grid > label,
+.ml-contact-layout .ml-form-row > label,
+.ml-contact-layout .ml-form-field {
+  display: block !important;
+  width: 100% !important;
+  min-width: 0 !important;
+  max-width: none !important;
+  margin: 0 !important;
+}
+
+.ml-contact-layout .ml-consultation-form label > span {
+  display: block !important;
+  margin: 0 0 .48rem !important;
+  line-height: 1.25 !important;
+}
+
+.ml-contact-layout .ml-consultation-form input,
+.ml-contact-layout .ml-consultation-form select,
+.ml-contact-layout .ml-consultation-form textarea {
+  display: block !important;
+  width: 100% !important;
+  max-width: none !important;
+  min-width: 0 !important;
+  box-sizing: border-box !important;
+}
+
+.ml-contact-layout .ml-consultation-form input,
+.ml-contact-layout .ml-consultation-form select {
+  min-height: 3rem !important;
+}
+
+.ml-contact-layout .ml-form-message {
+  display: block !important;
+  width: 100% !important;
+  max-width: none !important;
+  margin: 1.15rem 0 0 !important;
+}
+
+.ml-contact-layout .ml-form-message textarea {
+  min-height: 10.5rem !important;
+}
+
+.ml-contact-layout .ml-form-submit {
+  margin-top: 1.1rem !important;
+}
+
+.ml-contact-layout .ml-form-note {
+  margin-top: .8rem !important;
+}
+
+/*
+ * Footer width correction.
+ * WordPress constrained-layout rules can narrow children even when the outer
+ * footer group itself is wide; explicitly release the grid and footer meta.
+ */
+.ml-site-footer {
+  padding-left: clamp(1rem, 2.5vw, 2.5rem) !important;
+  padding-right: clamp(1rem, 2.5vw, 2.5rem) !important;
+}
+
+body .ml-site-footer > .wp-block-group.alignwide {
+  width: min(96vw, 1440px) !important;
+  max-width: 1440px !important;
+  margin-left: auto !important;
+  margin-right: auto !important;
+}
+
+body .ml-site-footer > .wp-block-group.alignwide > .ml-footer-grid,
+body .ml-site-footer > .wp-block-group.alignwide > .ml-footer-rule,
+body .ml-site-footer > .wp-block-group.alignwide > .ml-footer-meta {
+  width: 100% !important;
+  max-width: none !important;
+  margin-left: 0 !important;
+  margin-right: 0 !important;
+}
+
+@media (min-width: 1024px) {
+  body .ml-site-footer .ml-footer-grid {
+    display: grid !important;
+    grid-template-columns: minmax(0, 1.65fr) minmax(150px, .55fr) minmax(260px, .9fr) !important;
+    gap: clamp(2.5rem, 4vw, 4.75rem) !important;
+    align-items: start !important;
+  }
+
+  body .ml-site-footer .ml-footer-grid > .wp-block-column {
+    width: auto !important;
+    max-width: none !important;
+    min-width: 0 !important;
+    flex: none !important;
+    flex-basis: auto !important;
+  }
+
+  body .ml-site-footer .ml-footer-heading.has-2-xl-font-size {
+    max-width: 16ch !important;
+    font-size: clamp(1.8rem, 2vw, 2.35rem) !important;
+    line-height: 1.02 !important;
+  }
+}
+
+/* Preserve the high-contrast footer CTA from V1.1.4. */
+body .ml-site-footer .ml-footer-button .wp-block-button__link {
+  background: #F7F2E8 !important;
+  color: #4F5745 !important;
+  border-color: #F7F2E8 !important;
+  opacity: 1 !important;
+}
+
+@media (max-width: 1023px) {
+  body .ml-site-footer > .wp-block-group.alignwide {
+    width: min(94vw, 1440px) !important;
+  }
+}
+
+@media (max-width: 720px) {
+  .ml-contact-layout .ml-form-grid {
+    grid-template-columns: 1fr !important;
+    row-gap: .95rem !important;
+  }
+
+  .ml-contact-layout .ml-form-message {
+    margin-top: 1rem !important;
+  }
+
+  .ml-contact-layout .ml-consultation-form input,
+  .ml-contact-layout .ml-consultation-form select {
+    min-height: 2.9rem !important;
+  }
+
+  body .ml-site-footer > .wp-block-group.alignwide {
+    width: 100% !important;
+  }
+}
