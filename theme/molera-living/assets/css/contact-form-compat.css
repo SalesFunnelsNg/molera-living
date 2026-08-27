@@ -1,11 +1,13 @@
-/* MOLERA LIVING V1.1.7 — consultation form compatibility + deterministic spacing */
+/* MOLERA LIVING V1.1.8 — consultation form runtime hardening */
 
 /*
- * Root cause addressed here:
- * - MOLERA Core 1.1.0 renders labels directly inside .ml-form-grid.
- * - MOLERA Core 1.1.1 renders four .ml-form-row wrappers inside .ml-form-grid.
- * Earlier theme releases alternated between styling one structure or the other.
- * This layer supports both structures without relying on :has() or display:contents.
+ * Live staging diagnostics proved the shortcode block is injecting <br> and
+ * paragraph artifacts into the rendered form markup. Those <br> elements were
+ * becoming real CSS-grid items between paired labels, which forced fields onto
+ * extra rows on desktop and created irregular vertical gaps on mobile.
+ *
+ * This layer supports both Core 1.1.0 (direct labels) and Core 1.1.1+
+ * (.ml-form-row wrappers), while explicitly neutralising formatting artifacts.
  */
 
 .ml-contact-layout .wp-block-shortcode,
@@ -16,7 +18,19 @@
   min-width: 0 !important;
 }
 
-/* Legacy/core-1.1.0 markup: direct labels become the desktop grid. */
+/* WordPress shortcode auto-formatting must never participate in form layout. */
+.ml-contact-layout .ml-consultation-form > br,
+.ml-contact-layout .ml-form-grid > br,
+.ml-contact-layout .ml-form-row > br {
+  display: none !important;
+}
+
+.ml-contact-layout .ml-consultation-form > p:not(.ml-form-note) {
+  margin: 0 !important;
+  padding: 0 !important;
+}
+
+/* Legacy Core markup: direct labels become the desktop grid. */
 .ml-contact-layout .ml-form-grid {
   display: grid !important;
   grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
@@ -26,10 +40,7 @@
   align-items: start !important;
 }
 
-/*
- * Core 1.1.1 markup: every .ml-form-row spans the parent grid and is itself
- * a two-column grid. This preserves pairing and never changes field order.
- */
+/* Current Core markup: every row spans the parent grid and owns its pair. */
 .ml-contact-layout .ml-form-row {
   display: grid !important;
   grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
@@ -41,7 +52,6 @@
   align-items: start !important;
 }
 
-/* Normalize both markup variants. */
 .ml-contact-layout .ml-form-grid > label,
 .ml-contact-layout .ml-form-row > label,
 .ml-contact-layout .ml-form-field {
@@ -98,7 +108,7 @@
   margin: .8rem 0 0 !important;
 }
 
-/* Mobile: one deterministic rhythm regardless of Core markup version. */
+/* Mobile: one deterministic rhythm with no injected grid items. */
 @media (max-width: 720px) {
   .ml-contact-layout .ml-form-grid {
     grid-template-columns: 1fr !important;
