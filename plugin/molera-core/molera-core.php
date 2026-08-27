@@ -2,7 +2,7 @@
 /**
  * Plugin Name: MOLERA Core
  * Description: Business content architecture for MOLERA LIVING, including portfolio projects, core pages and consultation enquiries.
- * Version: 1.1.0
+ * Version: 1.1.1
  * Author: SalesFunnels Digital
  * Text Domain: molera-core
  */
@@ -11,7 +11,7 @@ if ( ! defined( 'ABSPATH' ) ) {
     exit;
 }
 
-define( 'MOLERA_CORE_VERSION', '1.1.0' );
+define( 'MOLERA_CORE_VERSION', '1.1.1' );
 
 function molera_core_register_projects(): void {
     register_post_type(
@@ -134,14 +134,22 @@ function molera_core_consultation_form(): string {
             <label>Website <input type="text" name="website" tabindex="-1" autocomplete="off"></label>
         </div>
         <div class="ml-form-grid">
-            <label><span>Full Name *</span><input type="text" name="full_name" required autocomplete="name"></label>
-            <label><span>Phone Number</span><input type="tel" name="phone" autocomplete="tel"></label>
-            <label><span>Email *</span><input type="email" name="email" required autocomplete="email"></label>
-            <label><span>Project Location</span><input type="text" name="project_location"></label>
-            <label><span>Property Type</span><select name="property_type"><option value="">Select</option><option>Home / Residence</option><option>Apartment</option><option>Short-let / Airbnb</option><option>Office</option><option>Retail</option><option>Hospitality</option><option>Other</option></select></label>
-            <label><span>Space(s) to be designed</span><input type="text" name="spaces" placeholder="e.g. Living room, bedroom, full home"></label>
-            <label><span>Estimated Budget</span><input type="text" name="budget"></label>
-            <label><span>Project Timeline</span><input type="text" name="timeline" placeholder="e.g. 2–3 months"></label>
+            <div class="ml-form-row">
+                <label class="ml-form-field"><span>Full Name *</span><input type="text" name="full_name" required autocomplete="name"></label>
+                <label class="ml-form-field"><span>Phone Number</span><input type="tel" name="phone" autocomplete="tel"></label>
+            </div>
+            <div class="ml-form-row">
+                <label class="ml-form-field"><span>Email *</span><input type="email" name="email" required autocomplete="email"></label>
+                <label class="ml-form-field"><span>Project Location</span><input type="text" name="project_location"></label>
+            </div>
+            <div class="ml-form-row">
+                <label class="ml-form-field"><span>Property Type</span><select name="property_type"><option value="">Select</option><option>Home / Residence</option><option>Apartment</option><option>Short-let / Airbnb</option><option>Office</option><option>Retail</option><option>Hospitality</option><option>Other</option></select></label>
+                <label class="ml-form-field"><span>Space(s) to be designed</span><input type="text" name="spaces" placeholder="e.g. Living room, bedroom, full home"></label>
+            </div>
+            <div class="ml-form-row">
+                <label class="ml-form-field"><span>Estimated Budget</span><input type="text" name="budget"></label>
+                <label class="ml-form-field"><span>Project Timeline</span><input type="text" name="timeline" placeholder="e.g. 2–3 months"></label>
+            </div>
         </div>
         <label class="ml-form-message"><span>Tell us about your project</span><textarea name="message" rows="6"></textarea></label>
         <button type="submit" class="ml-form-submit">Request Consultation</button>
