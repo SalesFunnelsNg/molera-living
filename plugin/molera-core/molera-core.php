@@ -2,7 +2,7 @@
 /**
  * Plugin Name: MOLERA Core
  * Description: Business content architecture for MOLERA LIVING, including portfolio projects, core pages and consultation enquiries.
- * Version: 1.1.1
+ * Version: 1.1.2
  * Author: SalesFunnels Digital
  * Text Domain: molera-core
  */
@@ -11,7 +11,7 @@ if ( ! defined( 'ABSPATH' ) ) {
     exit;
 }
 
-define( 'MOLERA_CORE_VERSION', '1.1.1' );
+define( 'MOLERA_CORE_VERSION', '1.1.2' );
 
 function molera_core_register_projects(): void {
     register_post_type(
@@ -157,7 +157,17 @@ function molera_core_consultation_form(): string {
     </form>
     <?php
 
-    return (string) ob_get_clean();
+    $html = (string) ob_get_clean();
+
+    /*
+     * The core/shortcode block can pass shortcode output through automatic
+     * paragraph formatting. Inter-tag line breaks then become <br> nodes and
+     * participate in CSS Grid. Compact only whitespace BETWEEN tags so the
+     * semantic form markup survives that formatting stage intact.
+     */
+    $compact = preg_replace( '/>\s+</', '><', $html );
+
+    return is_string( $compact ) ? $compact : $html;
 }
 add_shortcode( 'molera_consultation_form', 'molera_core_consultation_form' );
 
