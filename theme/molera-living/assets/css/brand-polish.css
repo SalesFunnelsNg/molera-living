@@ -1,0 +1,190 @@
+/* MOLERA LIVING V1.1.2 — brand polish overrides */
+:root {
+  --ml-brand-beige: #EDE4D5;
+  --ml-brand-beige-soft: #F7F2E8;
+  --ml-brand-beige-deep: #D7CFBF;
+  --ml-brand-olive: #66705A;
+  --ml-brand-olive-dark: #4F5745;
+  --ml-brand-olive-soft: #7D876C;
+  --ml-brand-ink: #25231F;
+  --ml-brand-charcoal: #555148;
+  --ml-border: rgba(79,87,69,.18);
+  --ml-shadow: 0 18px 52px rgba(48,53,43,.12);
+}
+
+/* Floating premium header */
+header.wp-block-template-part {
+  top: 14px;
+  width: min(82%, 1240px);
+  margin: 14px auto 0 !important;
+  border-radius: 18px;
+}
+body.admin-bar header.wp-block-template-part { top: 46px; }
+.ml-site-header {
+  width: 100%;
+  border: 1px solid rgba(79,87,69,.16) !important;
+  border-radius: 18px;
+  background: rgba(247,242,232,.94) !important;
+  box-shadow: var(--ml-shadow) !important;
+  overflow: visible;
+}
+.ml-primary-nav .wp-block-navigation-item__content[aria-current="page"],
+.ml-primary-nav .current-menu-item > .wp-block-navigation-item__content,
+.ml-primary-nav .current-menu-ancestor > .wp-block-navigation-item__content {
+  color: var(--ml-brand-olive-dark) !important;
+}
+.ml-primary-nav .wp-block-navigation-item__content[aria-current="page"]::after,
+.ml-primary-nav .current-menu-item > .wp-block-navigation-item__content::after,
+.ml-primary-nav .current-menu-ancestor > .wp-block-navigation-item__content::after {
+  background: var(--ml-brand-olive) !important;
+  height: 2px;
+}
+.ml-header-cta .wp-block-button__link {
+  background: var(--ml-brand-olive-dark) !important;
+}
+.ml-primary-nav .wp-block-navigation__responsive-container.is-menu-open {
+  color: var(--ml-brand-ink) !important;
+  background: var(--ml-brand-beige-soft) !important;
+}
+
+/* Brand accents */
+.ml-eyebrow,
+.ml-service-number,
+.ml-service-detail > span,
+.ml-process-row span,
+.ml-process-detail > span,
+.ml-project-type {
+  color: var(--ml-brand-olive) !important;
+}
+.ml-text-link a { border-color: var(--ml-brand-olive); }
+
+/* Home hero: more immediate and conversion-friendly */
+.ml-hero {
+  padding-top: clamp(1.35rem,2.2vw,2.1rem) !important;
+  padding-bottom: clamp(1.9rem,3.4vw,3rem) !important;
+  background: linear-gradient(120deg,var(--ml-brand-beige-soft) 0%,var(--ml-brand-beige) 100%) !important;
+}
+.ml-hero-grid { gap: clamp(1.8rem,4vw,4.5rem) !important; }
+.ml-hero-title {
+  font-size: clamp(3rem,5vw,5.15rem) !important;
+  line-height: .97 !important;
+}
+.ml-hero-lead { margin-top: 1rem !important; }
+.ml-hero-actions { margin-top: 1.05rem !important; }
+.ml-visual-frame--hero {
+  min-height: clamp(320px,36vw,500px) !important;
+  background:
+    radial-gradient(circle at 70% 22%,rgba(247,242,232,.80) 0 11%,transparent 36%),
+    linear-gradient(145deg,#D7CFBF 0%,#AEB49F 42%,#66705A 100%) !important;
+}
+.ml-visual-frame--hero::before { background: rgba(247,242,232,.48) !important; }
+.ml-visual-frame--hero::after { background: rgba(79,87,69,.24) !important; }
+
+/* Page personality using the true brand palette */
+.ml-page-hero { background: var(--ml-brand-beige) !important; }
+.ml-page-hero--about { background: #E9E1D2 !important; }
+.ml-page-hero--services { background: #FAF7F1 !important; }
+.ml-page-hero--process {
+  background: var(--ml-brand-olive-dark) !important;
+}
+.ml-page-hero--shop {
+  background: #3F4738 !important;
+}
+.ml-page-hero--portfolio {
+  background: linear-gradient(120deg,#EEE6D8 0%,#CCD1C2 100%) !important;
+}
+.ml-page-hero--contact { background: var(--ml-brand-beige-soft) !important; }
+.ml-editorial-band.has-earth-background-color,
+.has-earth-background-color { background-color: var(--ml-brand-olive-dark) !important; }
+
+/* Neutral panels and cards */
+.ml-cta-panel,
+.ml-consultation-form { background: var(--ml-brand-beige) !important; }
+.ml-consultation-cta { background: var(--ml-brand-beige-soft) !important; }
+.ml-projects-preview,
+.ml-section--process { background: #FFFCF7 !important; }
+.ml-philosophy { background: var(--ml-brand-beige-soft) !important; }
+.ml-project-single-hero,
+.ml-project-feature { background: var(--ml-brand-beige) !important; }
+
+/* Buttons and forms */
+.wp-block-button:not(.is-style-outline) .wp-block-button__link,
+.ml-form-submit {
+  background: var(--ml-brand-olive-dark) !important;
+  color: #fff !important;
+}
+.wp-block-button.is-style-outline .wp-block-button__link {
+  color: var(--ml-brand-olive-dark) !important;
+  border-color: var(--ml-brand-olive-dark) !important;
+}
+.ml-consultation-form input:focus,
+.ml-consultation-form select:focus,
+.ml-consultation-form textarea:focus {
+  border-color: var(--ml-brand-olive) !important;
+  box-shadow: 0 0 0 3px rgba(102,112,90,.14) !important;
+}
+
+/* Footer becomes the strongest brand anchor */
+.ml-site-footer {
+  background: var(--ml-brand-olive-dark) !important;
+}
+.ml-site-footer .has-stone-color,
+.ml-site-footer .has-surface-color { color: #E7DECF !important; }
+.ml-site-footer .ml-footer-label { color: #D6CCBA !important; }
+.ml-site-footer .ml-footer-rule { background: rgba(237,228,213,.34) !important; }
+.ml-site-footer .wp-block-button__link {
+  background: var(--ml-brand-beige-soft) !important;
+  color: var(--ml-brand-olive-dark) !important;
+}
+
+/* About palette: olive + beige are primary, neutrals support them */
+.ml-palette-cream { background:#F7F2E8; }
+.ml-palette-sand { background:#EDE4D5; }
+.ml-palette-greige { background:#D7CFBF; }
+.ml-palette-olive-soft { background:#7D876C; color:#fff; }
+.ml-palette-olive { background:#4F5745; color:#fff; }
+.ml-palette-charcoal { background:#555148; color:#fff; }
+
+/* Keep the floating treatment only where the desktop nav has room. */
+@media (max-width: 1180px) {
+  header.wp-block-template-part {
+    width: calc(100% - 1.25rem);
+    top: 10px;
+    margin-top: 10px !important;
+    border-radius: 16px;
+  }
+  body.admin-bar header.wp-block-template-part { top: 42px; }
+  .ml-site-header { border-radius: 16px; }
+}
+
+@media (max-width: 980px) {
+  body.admin-bar header.wp-block-template-part { top: 56px; }
+  .ml-hero {
+    padding-top: 1.6rem !important;
+    padding-bottom: 2.5rem !important;
+  }
+  .ml-visual-frame--hero { min-height: 400px !important; }
+}
+
+@media (max-width: 782px) {
+  body.admin-bar header.wp-block-template-part { top: 56px; }
+}
+
+@media (max-width: 720px) {
+  header.wp-block-template-part {
+    width: calc(100% - .9rem);
+    top: 8px;
+    margin-top: 8px !important;
+    border-radius: 14px;
+  }
+  body.admin-bar header.wp-block-template-part { top: 54px; }
+  .ml-site-header { border-radius: 14px; }
+  .ml-hero {
+    padding-top: 1.35rem !important;
+    padding-bottom: 2.2rem !important;
+  }
+  .ml-hero-title {
+    font-size: clamp(2.55rem,10.8vw,3.35rem) !important;
+  }
+  .ml-visual-frame--hero { min-height: 280px !important; }
+}

@@ -1,0 +1,146 @@
+/* MOLERA LIVING V1.1.8 — consultation form runtime hardening */
+
+/*
+ * Live staging diagnostics proved the shortcode block is injecting <br> and
+ * paragraph artifacts into the rendered form markup. Those <br> elements were
+ * becoming real CSS-grid items between paired labels, which forced fields onto
+ * extra rows on desktop and created irregular vertical gaps on mobile.
+ *
+ * This layer supports both Core 1.1.0 (direct labels) and Core 1.1.1+
+ * (.ml-form-row wrappers), while explicitly neutralising formatting artifacts.
+ */
+
+.ml-contact-layout .wp-block-shortcode,
+.ml-contact-layout .ml-consultation-form,
+.ml-contact-layout .ml-form-grid {
+  width: 100% !important;
+  max-width: none !important;
+  min-width: 0 !important;
+}
+
+/* WordPress shortcode auto-formatting must never participate in form layout. */
+.ml-contact-layout .ml-consultation-form > br,
+.ml-contact-layout .ml-form-grid > br,
+.ml-contact-layout .ml-form-row > br {
+  display: none !important;
+}
+
+.ml-contact-layout .ml-consultation-form > p:not(.ml-form-note) {
+  margin: 0 !important;
+  padding: 0 !important;
+}
+
+/* Legacy Core markup: direct labels become the desktop grid. */
+.ml-contact-layout .ml-form-grid {
+  display: grid !important;
+  grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+  column-gap: clamp(1rem, 1.8vw, 1.4rem) !important;
+  row-gap: 1.05rem !important;
+  margin: 0 !important;
+  align-items: start !important;
+}
+
+/* Current Core markup: every row spans the parent grid and owns its pair. */
+.ml-contact-layout .ml-form-row {
+  display: grid !important;
+  grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+  grid-column: 1 / -1 !important;
+  column-gap: clamp(1rem, 1.8vw, 1.4rem) !important;
+  row-gap: 0 !important;
+  width: 100% !important;
+  margin: 0 !important;
+  align-items: start !important;
+}
+
+.ml-contact-layout .ml-form-grid > label,
+.ml-contact-layout .ml-form-row > label,
+.ml-contact-layout .ml-form-field {
+  display: block !important;
+  width: 100% !important;
+  min-width: 0 !important;
+  max-width: none !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  align-self: start !important;
+}
+
+.ml-contact-layout .ml-consultation-form label > span {
+  display: block !important;
+  min-height: 1.05rem !important;
+  margin: 0 0 .48rem !important;
+  padding: 0 !important;
+  line-height: 1.25 !important;
+}
+
+.ml-contact-layout .ml-consultation-form input,
+.ml-contact-layout .ml-consultation-form select,
+.ml-contact-layout .ml-consultation-form textarea {
+  display: block !important;
+  width: 100% !important;
+  max-width: none !important;
+  min-width: 0 !important;
+  margin: 0 !important;
+  box-sizing: border-box !important;
+}
+
+.ml-contact-layout .ml-consultation-form input,
+.ml-contact-layout .ml-consultation-form select {
+  min-height: 3rem !important;
+}
+
+.ml-contact-layout .ml-form-message {
+  display: block !important;
+  width: 100% !important;
+  max-width: none !important;
+  margin: 1.05rem 0 0 !important;
+  padding: 0 !important;
+}
+
+.ml-contact-layout .ml-form-message textarea {
+  min-height: 10.5rem !important;
+}
+
+.ml-contact-layout .ml-form-submit {
+  margin: 1.05rem 0 0 !important;
+}
+
+.ml-contact-layout .ml-form-note {
+  margin: .8rem 0 0 !important;
+}
+
+/* Mobile: one deterministic rhythm with no injected grid items. */
+@media (max-width: 720px) {
+  .ml-contact-layout .ml-form-grid {
+    grid-template-columns: 1fr !important;
+    column-gap: 0 !important;
+    row-gap: .95rem !important;
+  }
+
+  .ml-contact-layout .ml-form-row {
+    grid-template-columns: 1fr !important;
+    grid-column: 1 / -1 !important;
+    column-gap: 0 !important;
+    row-gap: .95rem !important;
+    margin: 0 !important;
+  }
+
+  .ml-contact-layout .ml-form-grid > label,
+  .ml-contact-layout .ml-form-row > label,
+  .ml-contact-layout .ml-form-field {
+    margin: 0 !important;
+  }
+
+  .ml-contact-layout .ml-consultation-form label > span {
+    min-height: 0 !important;
+    margin-bottom: .42rem !important;
+  }
+
+  .ml-contact-layout .ml-form-message {
+    margin-top: .95rem !important;
+  }
+
+  .ml-contact-layout .ml-consultation-form input,
+  .ml-contact-layout .ml-consultation-form select {
+    min-height: 2.9rem !important;
+  }
+}
