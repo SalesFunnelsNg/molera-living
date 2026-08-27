@@ -9,7 +9,7 @@ if ( ! defined( 'ABSPATH' ) ) {
     exit;
 }
 
-define( 'MOLERA_LIVING_RELEASE', '1.1.7' );
+define( 'MOLERA_LIVING_RELEASE', '1.1.8' );
 
 function molera_living_setup(): void {
     add_theme_support( 'wp-block-styles' );
