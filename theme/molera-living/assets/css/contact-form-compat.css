@@ -1,0 +1,142 @@
+/* MOLERA LIVING V1.1.7 — consultation form compatibility + deterministic spacing */
+
+/*
+ * Root cause addressed here:
+ * - MOLERA Core 1.1.0 renders labels directly inside .ml-form-grid.
+ * - MOLERA Core 1.1.1 renders four .ml-form-row wrappers inside .ml-form-grid.
+ * Earlier theme releases alternated between styling one structure or the other.
+ * This compatibility layer supports both structures without changing field order.
+ */
+
+.ml-contact-layout .wp-block-shortcode,
+.ml-contact-layout .ml-consultation-form,
+.ml-contact-layout .ml-form-grid {
+  width: 100% !important;
+  max-width: none !important;
+  min-width: 0 !important;
+}
+
+/* Legacy/core-1.1.0 markup: direct labels become the desktop grid. */
+.ml-contact-layout .ml-form-grid {
+  display: grid !important;
+  grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+  column-gap: clamp(1rem, 1.8vw, 1.4rem) !important;
+  row-gap: 1.05rem !important;
+  margin: 0 !important;
+  align-items: start !important;
+}
+
+/* Current/core-1.1.1 markup: keep each semantic pair together. */
+.ml-contact-layout .ml-form-grid:has(> .ml-form-row) {
+  display: block !important;
+}
+
+.ml-contact-layout .ml-form-row {
+  display: grid !important;
+  grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+  column-gap: clamp(1rem, 1.8vw, 1.4rem) !important;
+  row-gap: 0 !important;
+  width: 100% !important;
+  margin: 0 0 1.05rem !important;
+  align-items: start !important;
+}
+
+.ml-contact-layout .ml-form-row:last-child {
+  margin-bottom: 0 !important;
+}
+
+/* Normalize both markup variants. */
+.ml-contact-layout .ml-form-grid > label,
+.ml-contact-layout .ml-form-row > label,
+.ml-contact-layout .ml-form-field {
+  display: block !important;
+  width: 100% !important;
+  min-width: 0 !important;
+  max-width: none !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  align-self: start !important;
+}
+
+.ml-contact-layout .ml-consultation-form label > span {
+  display: block !important;
+  min-height: 1.05rem !important;
+  margin: 0 0 .48rem !important;
+  padding: 0 !important;
+  line-height: 1.25 !important;
+}
+
+.ml-contact-layout .ml-consultation-form input,
+.ml-contact-layout .ml-consultation-form select,
+.ml-contact-layout .ml-consultation-form textarea {
+  display: block !important;
+  width: 100% !important;
+  max-width: none !important;
+  min-width: 0 !important;
+  margin: 0 !important;
+  box-sizing: border-box !important;
+}
+
+.ml-contact-layout .ml-consultation-form input,
+.ml-contact-layout .ml-consultation-form select {
+  min-height: 3rem !important;
+}
+
+.ml-contact-layout .ml-form-message {
+  display: block !important;
+  width: 100% !important;
+  max-width: none !important;
+  margin: 1.15rem 0 0 !important;
+  padding: 0 !important;
+}
+
+.ml-contact-layout .ml-form-message textarea {
+  min-height: 10.5rem !important;
+}
+
+.ml-contact-layout .ml-form-submit {
+  margin: 1.1rem 0 0 !important;
+}
+
+.ml-contact-layout .ml-form-note {
+  margin: .8rem 0 0 !important;
+}
+
+/* Mobile: one deterministic rhythm regardless of Core markup version. */
+@media (max-width: 720px) {
+  .ml-contact-layout .ml-form-grid {
+    grid-template-columns: 1fr !important;
+    column-gap: 0 !important;
+    row-gap: .95rem !important;
+  }
+
+  .ml-contact-layout .ml-form-grid:has(> .ml-form-row) {
+    display: block !important;
+  }
+
+  .ml-contact-layout .ml-form-row {
+    grid-template-columns: 1fr !important;
+    column-gap: 0 !important;
+    row-gap: .95rem !important;
+    margin: 0 0 .95rem !important;
+  }
+
+  .ml-contact-layout .ml-form-row:last-child {
+    margin-bottom: 0 !important;
+  }
+
+  .ml-contact-layout .ml-form-grid > label,
+  .ml-contact-layout .ml-form-row > label,
+  .ml-contact-layout .ml-form-field {
+    margin: 0 !important;
+  }
+
+  .ml-contact-layout .ml-form-message {
+    margin-top: .95rem !important;
+  }
+
+  .ml-contact-layout .ml-consultation-form input,
+  .ml-contact-layout .ml-consultation-form select {
+    min-height: 2.9rem !important;
+  }
+}
