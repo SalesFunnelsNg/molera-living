@@ -1,4 +1,4 @@
-/* MOLERA LIVING V1.1.4 — premium layout correction */
+/* MOLERA LIVING V1.2.0 — premium layout correction */
 
 :root {
   --ml-floating-header-depth: 140px;
@@ -131,8 +131,8 @@ header.wp-block-template-part,
 
 /* Make the footer consultation CTA unmistakable. */
 body .ml-site-footer .ml-footer-button .wp-block-button__link {
-  background: #F7F2E8 !important;
-  color: #4F5745 !important;
+  background: #E4C498 !important;
+  color: #46501E !important;
   border: 1px solid #F7F2E8 !important;
   border-radius: 9999px !important;
   box-shadow: 0 8px 24px rgba(25, 30, 22, .16) !important;
@@ -142,7 +142,7 @@ body .ml-site-footer .ml-footer-button .wp-block-button__link {
 body .ml-site-footer .ml-footer-button .wp-block-button__link:hover,
 body .ml-site-footer .ml-footer-button .wp-block-button__link:focus-visible {
   background: #FFFFFF !important;
-  color: #3F4738 !important;
+  color: #46501E !important;
   border-color: #FFFFFF !important;
   opacity: 1 !important;
 }
