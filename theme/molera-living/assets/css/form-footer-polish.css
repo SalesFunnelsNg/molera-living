@@ -1,4 +1,4 @@
-/* MOLERA LIVING V1.1.6 — stable consultation rows + footer width */
+/* MOLERA LIVING V1.2.0 — stable consultation rows + official palette */
 
 /*
  * Contact form stability.
@@ -132,8 +132,8 @@ body .ml-site-footer > .wp-block-group.alignwide > .ml-footer-meta {
 
 /* Keep the high-contrast footer CTA. */
 body .ml-site-footer .ml-footer-button .wp-block-button__link {
-  background: #F7F2E8 !important;
-  color: #4F5745 !important;
+  background: #E4C498 !important;
+  color: #46501E !important;
   border-color: #F7F2E8 !important;
   opacity: 1 !important;
 }

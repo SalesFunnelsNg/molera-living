@@ -10,12 +10,12 @@
     "color": {
       "defaultPalette": false,
       "palette": [
-        { "slug": "canvas", "name": "Soft Ivory", "color": "#F7F2E8" },
-        { "slug": "surface", "name": "Signature Beige", "color": "#EDE4D5" },
+        { "slug": "canvas", "name": "MOLERA Beige", "color": "#E4C498" },
+        { "slug": "surface", "name": "MOLERA Beige", "color": "#E4C498" },
         { "slug": "greige", "name": "Warm Greige", "color": "#D7CFBF" },
         { "slug": "stone", "name": "Warm Stone", "color": "#B9B19F" },
-        { "slug": "earth", "name": "Deep Olive", "color": "#4F5745" },
-        { "slug": "gold", "name": "Soft Olive", "color": "#7D876C" },
+        { "slug": "earth", "name": "MOLERA Olive Green", "color": "#46501E" },
+        { "slug": "gold", "name": "MOLERA Olive Green", "color": "#46501E" },
         { "slug": "charcoal", "name": "Soft Charcoal", "color": "#555148" },
         { "slug": "ink", "name": "Deep Neutral", "color": "#25231F" },
         { "slug": "white", "name": "White", "color": "#FFFFFF" }

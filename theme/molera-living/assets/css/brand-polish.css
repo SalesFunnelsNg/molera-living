@@ -1,15 +1,15 @@
-/* MOLERA LIVING V1.1.2 — brand polish overrides */
+/* MOLERA LIVING V1.2.0 — official brand palette overrides */
 :root {
-  --ml-brand-beige: #EDE4D5;
-  --ml-brand-beige-soft: #F7F2E8;
-  --ml-brand-beige-deep: #D7CFBF;
-  --ml-brand-olive: #66705A;
-  --ml-brand-olive-dark: #4F5745;
-  --ml-brand-olive-soft: #7D876C;
+  --ml-brand-beige: #E4C498;
+  --ml-brand-beige-soft: #E4C498;
+  --ml-brand-beige-deep: #E4C498;
+  --ml-brand-olive: #46501E;
+  --ml-brand-olive-dark: #46501E;
+  --ml-brand-olive-soft: #46501E;
   --ml-brand-ink: #25231F;
   --ml-brand-charcoal: #555148;
-  --ml-border: rgba(79,87,69,.18);
-  --ml-shadow: 0 18px 52px rgba(48,53,43,.12);
+  --ml-border: rgba(70,80,30,.18);
+  --ml-shadow: 0 18px 52px rgba(70,80,30,.12);
 }
 
 /* Floating premium header */
@@ -22,7 +22,7 @@ header.wp-block-template-part {
 body.admin-bar header.wp-block-template-part { top: 46px; }
 .ml-site-header {
   width: 100%;
-  border: 1px solid rgba(79,87,69,.16) !important;
+  border: 1px solid rgba(70,80,30,.16) !important;
   border-radius: 18px;
   background: rgba(247,242,232,.94) !important;
   box-shadow: var(--ml-shadow) !important;
@@ -75,23 +75,23 @@ body.admin-bar header.wp-block-template-part { top: 46px; }
   min-height: clamp(320px,36vw,500px) !important;
   background:
     radial-gradient(circle at 70% 22%,rgba(247,242,232,.80) 0 11%,transparent 36%),
-    linear-gradient(145deg,#D7CFBF 0%,#AEB49F 42%,#66705A 100%) !important;
+    linear-gradient(145deg,#D7CFBF 0%,#AEB49F 42%,#46501E 100%) !important;
 }
 .ml-visual-frame--hero::before { background: rgba(247,242,232,.48) !important; }
 .ml-visual-frame--hero::after { background: rgba(79,87,69,.24) !important; }
 
 /* Page personality using the true brand palette */
 .ml-page-hero { background: var(--ml-brand-beige) !important; }
-.ml-page-hero--about { background: #E9E1D2 !important; }
-.ml-page-hero--services { background: #FAF7F1 !important; }
+.ml-page-hero--about { background: #E4C498 !important; }
+.ml-page-hero--services { background: #E4C498 !important; }
 .ml-page-hero--process {
   background: var(--ml-brand-olive-dark) !important;
 }
 .ml-page-hero--shop {
-  background: #3F4738 !important;
+  background: #46501E !important;
 }
 .ml-page-hero--portfolio {
-  background: linear-gradient(120deg,#EEE6D8 0%,#CCD1C2 100%) !important;
+  background: linear-gradient(120deg,#E4C498 0%,#CCD1C2 100%) !important;
 }
 .ml-page-hero--contact { background: var(--ml-brand-beige-soft) !important; }
 .ml-editorial-band.has-earth-background-color,
@@ -102,7 +102,7 @@ body.admin-bar header.wp-block-template-part { top: 46px; }
 .ml-consultation-form { background: var(--ml-brand-beige) !important; }
 .ml-consultation-cta { background: var(--ml-brand-beige-soft) !important; }
 .ml-projects-preview,
-.ml-section--process { background: #FFFCF7 !important; }
+.ml-section--process { background: #E4C498 !important; }
 .ml-philosophy { background: var(--ml-brand-beige-soft) !important; }
 .ml-project-single-hero,
 .ml-project-feature { background: var(--ml-brand-beige) !important; }
@@ -121,7 +121,7 @@ body.admin-bar header.wp-block-template-part { top: 46px; }
 .ml-consultation-form select:focus,
 .ml-consultation-form textarea:focus {
   border-color: var(--ml-brand-olive) !important;
-  box-shadow: 0 0 0 3px rgba(102,112,90,.14) !important;
+  box-shadow: 0 0 0 3px rgba(70,80,30,.14) !important;
 }
 
 /* Footer becomes the strongest brand anchor */
@@ -129,20 +129,20 @@ body.admin-bar header.wp-block-template-part { top: 46px; }
   background: var(--ml-brand-olive-dark) !important;
 }
 .ml-site-footer .has-stone-color,
-.ml-site-footer .has-surface-color { color: #E7DECF !important; }
-.ml-site-footer .ml-footer-label { color: #D6CCBA !important; }
-.ml-site-footer .ml-footer-rule { background: rgba(237,228,213,.34) !important; }
+.ml-site-footer .has-surface-color { color: #E4C498 !important; }
+.ml-site-footer .ml-footer-label { color: #E4C498 !important; }
+.ml-site-footer .ml-footer-rule { background: rgba(228,196,152,.34) !important; }
 .ml-site-footer .wp-block-button__link {
   background: var(--ml-brand-beige-soft) !important;
   color: var(--ml-brand-olive-dark) !important;
 }
 
 /* About palette: olive + beige are primary, neutrals support them */
-.ml-palette-cream { background:#F7F2E8; }
-.ml-palette-sand { background:#EDE4D5; }
+.ml-palette-cream { background:#E4C498; }
+.ml-palette-sand { background:#E4C498; }
 .ml-palette-greige { background:#D7CFBF; }
-.ml-palette-olive-soft { background:#7D876C; color:#fff; }
-.ml-palette-olive { background:#4F5745; color:#fff; }
+.ml-palette-olive-soft { background:#46501E; color:#fff; }
+.ml-palette-olive { background:#46501E; color:#fff; }
 .ml-palette-charcoal { background:#555148; color:#fff; }
 
 /* Keep the floating treatment only where the desktop nav has room. */

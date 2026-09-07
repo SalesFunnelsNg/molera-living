@@ -3,7 +3,7 @@ Theme Name: MOLERA LIVING
 Theme URI: https://moleraliving.com
 Author: SalesFunnels Digital
 Description: Bespoke block theme for MOLERA LIVING — a premium interior design, portfolio and commerce experience.
-Version: 1.1.8
+Version: 1.2.0
 Requires at least: 6.6
 Requires PHP: 8.1
 Text Domain: molera-living
@@ -40,7 +40,7 @@ a {
 }
 
 a:hover { opacity: .72; }
-::selection { background: #1b1917; color: #f8f5ef; }
+::selection { background: #1b1917; color: #E4C498; }
 .ml-main { overflow: clip; margin-block-start: 0 !important; }
 
 /* Header */
@@ -71,7 +71,7 @@ body.admin-bar header.wp-block-template-part { top: 32px; }
 .ml-primary-nav .wp-block-navigation-item__content { position: relative; padding: .35rem 0 .55rem; }
 .ml-primary-nav .wp-block-navigation-item__content[aria-current="page"],
 .ml-primary-nav .current-menu-item > .wp-block-navigation-item__content,
-.ml-primary-nav .current-menu-ancestor > .wp-block-navigation-item__content { color: #5a4636; opacity: 1; }
+.ml-primary-nav .current-menu-ancestor > .wp-block-navigation-item__content { color: #46501E; opacity: 1; }
 .ml-primary-nav .wp-block-navigation-item__content[aria-current="page"]::after,
 .ml-primary-nav .current-menu-item > .wp-block-navigation-item__content::after,
 .ml-primary-nav .current-menu-ancestor > .wp-block-navigation-item__content::after {
@@ -81,7 +81,7 @@ body.admin-bar header.wp-block-template-part { top: 32px; }
   right: 0;
   bottom: 0;
   height: 1px;
-  background: #a88a57;
+  background: #46501E;
 }
 .ml-header-cta { flex: 0 0 auto; }
 .ml-header-cta .wp-block-button__link {
@@ -104,7 +104,7 @@ body.admin-bar header.wp-block-template-part { top: 32px; }
   z-index: 100000 !important;
   padding: clamp(5.5rem,12vh,8rem) clamp(1.4rem,6vw,4rem) 2.5rem !important;
   color: #1b1917 !important;
-  background: #f8f5ef !important;
+  background: #E4C498 !important;
   overflow-y: auto !important;
 }
 .ml-primary-nav .wp-block-navigation__responsive-container-close {
@@ -168,7 +168,7 @@ body.admin-bar header.wp-block-template-part { top: 32px; }
 .ml-page-hero {
   padding-top: clamp(3.6rem,6vw,5.6rem);
   padding-bottom: clamp(3.4rem,5.5vw,5.2rem);
-  background: #f1ece3;
+  background: #E4C498;
   border-bottom: 1px solid var(--ml-border);
 }
 .ml-page-hero-inner { max-width: 1160px; margin-left: 0 !important; }
@@ -184,7 +184,7 @@ body.admin-bar header.wp-block-template-part { top: 32px; }
 }
 
 /* Distinct page heroes */
-.ml-page-hero--about { background: #efe8dd; }
+.ml-page-hero--about { background: #E4C498; }
 .ml-page-hero--about .ml-page-hero-inner {
   display: grid;
   grid-template-columns: minmax(0,1.35fr) minmax(280px,.65fr);
@@ -208,7 +208,7 @@ body.admin-bar header.wp-block-template-part { top: 32px; }
 
 .ml-page-hero--process {
   color: #fff;
-  background: #5a4636;
+  background: #46501E;
   border-bottom: 0;
 }
 .ml-page-hero--process .ml-page-hero-inner { max-width: 980px; margin-left: auto !important; margin-right: auto !important; text-align: center; }
@@ -227,14 +227,14 @@ body.admin-bar header.wp-block-template-part { top: 32px; }
 .ml-page-hero--shop h1 { color: #fff; max-width: 880px; }
 .ml-page-hero--shop .ml-page-lead { color: #d8d0c3; }
 
-.ml-page-hero--portfolio { background: linear-gradient(120deg,#efe8dd 0%,#d8d0c3 100%); }
+.ml-page-hero--portfolio { background: linear-gradient(120deg,#E4C498 0%,#d8d0c3 100%); }
 .ml-page-hero--portfolio .ml-page-hero-inner { max-width: 1050px; }
 
 /* Home hero */
 .ml-hero {
   min-height: auto;
   padding: clamp(3rem,5.5vw,5.3rem) clamp(1.25rem,4vw,4rem);
-  background: linear-gradient(120deg,#f8f5ef 0%,#f1ece3 100%);
+  background: linear-gradient(120deg,#E4C498 0%,#E4C498 100%);
   display: flex;
   align-items: center;
 }
@@ -272,7 +272,7 @@ body.admin-bar header.wp-block-template-part { top: 32px; }
   min-height: clamp(360px,44vw,590px);
   background:
     radial-gradient(circle at 68% 22%,rgba(255,255,255,.72) 0 10%,transparent 35%),
-    linear-gradient(145deg,#d8d0c3 0%,#b9ae9e 37%,#5a4636 100%);
+    linear-gradient(145deg,#d8d0c3 0%,#b9ae9e 37%,#46501E 100%);
 }
 .ml-visual-frame--hero::before { width: 58%; height: 58%; right: -8%; top: 8%; background: rgba(248,245,239,.45); }
 .ml-visual-frame--hero::after { width: 42%; height: 42%; left: -7%; bottom: -5%; background: rgba(27,25,23,.16); }
@@ -282,11 +282,11 @@ body.admin-bar header.wp-block-template-part { top: 32px; }
 .ml-visual-frame--landscape { min-height: 400px; box-shadow: none; }
 .ml-tone-one { background: linear-gradient(145deg,#eee8df,#c9bdad 55%,#8a7564); }
 .ml-tone-two { background: linear-gradient(145deg,#ddd4c8,#a99b8c 52%,#4a4540); }
-.ml-tone-three { background: linear-gradient(145deg,#f3efe8,#cfc5b8 52%,#5a4636); }
+.ml-tone-three { background: linear-gradient(145deg,#f3efe8,#cfc5b8 52%,#46501E); }
 .ml-tone-four { background: linear-gradient(150deg,#e8e0d4,#b6a593 50%,#2b2825); }
 
 /* Philosophy */
-.ml-philosophy { background: #f8f5ef; }
+.ml-philosophy { background: #E4C498; }
 .ml-philosophy .wp-block-heading { margin-top: 0; }
 
 /* Projects preview */
@@ -296,7 +296,7 @@ body.admin-bar header.wp-block-template-part { top: 32px; }
 .ml-project-grid { gap: clamp(1.2rem,2vw,2.2rem); }
 .ml-project-card { margin: 0; }
 .ml-project-card--offset { padding-top: clamp(1.5rem,4vw,4rem); }
-.ml-project-type { margin: 1.1rem 0 .4rem; color: #8a735f; font-size: .68rem; font-weight: 700; letter-spacing: .11em; text-transform: uppercase; }
+.ml-project-type { margin: 1.1rem 0 .4rem; color: #46501E; font-size: .68rem; font-weight: 700; letter-spacing: .11em; text-transform: uppercase; }
 .ml-project-card h3 { margin: 0; }
 
 /* Split sections */
@@ -308,12 +308,12 @@ body.admin-bar header.wp-block-template-part { top: 32px; }
 .ml-service-grid + .ml-service-grid { border-top: 0; }
 .ml-service-item { min-height: 245px; padding: 2rem 1.8rem; border-right: 1px solid var(--ml-border); border-bottom: 1px solid var(--ml-border); }
 .ml-service-grid > .wp-block-column:first-child .ml-service-item { border-left: 1px solid var(--ml-border); }
-.ml-service-number { color: #a88a57; font-size: .68rem; font-weight: 700; letter-spacing: .1em; }
+.ml-service-number { color: #46501E; font-size: .68rem; font-weight: 700; letter-spacing: .1em; }
 .ml-service-item h3 { margin: 2rem 0 .8rem; font-size: clamp(1.4rem,2vw,1.9rem); }
 .ml-service-item p:last-child { color: #5d5650; font-size: .94rem; }
 .ml-service-detail-list { border-top: 1px solid var(--ml-border); }
 .ml-service-detail { display: grid; grid-template-columns: 80px minmax(0,1fr); gap: clamp(1.2rem,3.5vw,3.5rem); padding: 2.25rem 0; border-bottom: 1px solid var(--ml-border); }
-.ml-service-detail > span { color: #a88a57; font-size: .7rem; font-weight: 700; letter-spacing: .1em; }
+.ml-service-detail > span { color: #46501E; font-size: .7rem; font-weight: 700; letter-spacing: .1em; }
 .ml-service-detail h2 { margin: 0 0 .7rem; font-family: Georgia,'Times New Roman',serif; font-size: clamp(1.9rem,3.5vw,3.2rem); font-weight: 500; line-height: 1.05; }
 .ml-service-detail p { max-width: 850px; margin: .35rem 0; }
 
@@ -325,12 +325,12 @@ body.admin-bar header.wp-block-template-part { top: 32px; }
 .ml-section--process { background: #fff; }
 .ml-process-list { border-top: 1px solid var(--ml-border); }
 .ml-process-row { display: grid; grid-template-columns: 55px 190px minmax(0,1fr); gap: 1.2rem; align-items: start; padding: 1.5rem 0; border-bottom: 1px solid var(--ml-border); }
-.ml-process-row span { color: #a88a57; font-size: .72rem; font-weight: 700; }
+.ml-process-row span { color: #46501E; font-size: .72rem; font-weight: 700; }
 .ml-process-row strong { font-family: Georgia,'Times New Roman',serif; font-size: 1.25rem; font-weight: 500; }
 .ml-process-row p { margin: 0; color: #5d5650; }
 .ml-process-detail-list { border-top: 1px solid var(--ml-border); }
 .ml-process-detail { display: grid; grid-template-columns: 90px minmax(0,1fr); gap: clamp(1rem,4vw,4rem); padding: clamp(2rem,3.6vw,3.2rem) 0; border-bottom: 1px solid var(--ml-border); }
-.ml-process-detail > span { color: #a88a57; font-size: .78rem; font-weight: 700; letter-spacing: .1em; padding-top: .35rem; }
+.ml-process-detail > span { color: #46501E; font-size: .78rem; font-weight: 700; letter-spacing: .1em; padding-top: .35rem; }
 .ml-process-detail h2 { margin: 0 0 .65rem; font-family: Georgia,'Times New Roman',serif; font-size: clamp(1.9rem,3.7vw,3.25rem); font-weight: 500; line-height: 1.03; }
 .ml-process-detail p { max-width: 760px; color: #5d5650; }
 
@@ -342,7 +342,7 @@ body.admin-bar header.wp-block-template-part { top: 32px; }
 
 /* CTA */
 .ml-consultation-cta { background: #fff; }
-.ml-cta-panel { padding: clamp(3rem,5.5vw,5rem) clamp(1.2rem,6vw,6rem); background: #f1ece3; border: 1px solid var(--ml-border); }
+.ml-cta-panel { padding: clamp(3rem,5.5vw,5rem) clamp(1.2rem,6vw,6rem); background: #E4C498; border: 1px solid var(--ml-border); }
 .ml-cta-panel h2 { margin-top: 0; }
 
 /* About palette */
@@ -352,17 +352,17 @@ body.admin-bar header.wp-block-template-part { top: 32px; }
 .ml-palette-chip { min-height: 125px; padding: 1rem; display: flex; align-items: end; border: 1px solid rgba(0,0,0,.08); }
 .ml-palette-chip span { font-size: .66rem; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; }
 .ml-palette-white { background:#fff; }
-.ml-palette-beige { background:#f1ece3; }
+.ml-palette-beige { background:#E4C498; }
 .ml-palette-greige { background:#d8d0c3; }
-.ml-palette-brown { background:#5a4636; color:#fff; }
+.ml-palette-brown { background:#46501E; color:#fff; }
 .ml-palette-black { background:#1b1917; color:#fff; }
-.ml-palette-gold { background:#a88a57; color:#fff; }
+.ml-palette-gold { background:#46501E; color:#fff; }
 
 /* Contact form */
 .ml-contact-layout { gap: clamp(2rem,5vw,5rem); }
 .ml-section--contact { padding-top: clamp(3.5rem,6vw,5.5rem); padding-bottom: clamp(3.5rem,6vw,5.5rem); }
 .ml-contact-line { padding: .2rem 0; }
-.ml-consultation-form { padding: clamp(1.4rem,3vw,2.5rem); background: #f1ece3; border: 1px solid var(--ml-border); }
+.ml-consultation-form { padding: clamp(1.4rem,3vw,2.5rem); background: #E4C498; border: 1px solid var(--ml-border); }
 .ml-form-grid { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 1rem 1.15rem; }
 .ml-consultation-form label { display: block; min-width: 0; }
 .ml-consultation-form label > span { display: block; margin-bottom: .5rem; font-size: .68rem; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; }
@@ -383,7 +383,7 @@ body.admin-bar header.wp-block-template-part { top: 32px; }
 .ml-consultation-form textarea { min-height: 130px; resize: vertical; }
 .ml-consultation-form input:focus,
 .ml-consultation-form select:focus,
-.ml-consultation-form textarea:focus { background:#fff; border-color:#5a4636; box-shadow:0 0 0 3px rgba(168,138,87,.14); }
+.ml-consultation-form textarea:focus { background:#fff; border-color:#46501E; box-shadow:0 0 0 3px rgba(168,138,87,.14); }
 .ml-form-message { margin-top: 1rem; }
 .ml-form-submit { margin-top: 1.2rem; padding: .9rem 1.5rem; color:#fff; background:#1b1917; border:0; border-radius:999px; cursor:pointer; font-size:.72rem; font-weight:700; letter-spacing:.09em; text-transform:uppercase; transition:transform var(--ml-transition),opacity var(--ml-transition); }
 .ml-form-submit:hover { transform: translateY(-1px); opacity:.86; }
@@ -408,9 +408,9 @@ body.admin-bar header.wp-block-template-part { top: 32px; }
 .ml-project-loop-card:hover .ml-project-image img { transform:scale(1.025); }
 .ml-project-loop-card .wp-block-post-title { margin:.35rem 0 .7rem; }
 .ml-project-excerpt { color:#5d5650; }
-.ml-project-single-hero { padding:clamp(4rem,7vw,6.5rem) clamp(1.25rem,4vw,4rem) clamp(3rem,5vw,4.5rem); background:#f1ece3; }
+.ml-project-single-hero { padding:clamp(4rem,7vw,6.5rem) clamp(1.25rem,4vw,4rem) clamp(3rem,5vw,4.5rem); background:#E4C498; }
 .ml-project-single-hero .wp-block-post-title { margin:.6rem 0 1.4rem; }
-.ml-project-feature { padding:0 clamp(1.25rem,4vw,4rem); background:#f1ece3; }
+.ml-project-feature { padding:0 clamp(1.25rem,4vw,4rem); background:#E4C498; }
 .ml-project-content-layout { gap:clamp(2rem,7vw,7rem); }
 .ml-project-meta { color:#5d5650; font-size:.85rem; }
 .ml-empty-state { padding:3.5rem 1rem; border-top:1px solid var(--ml-border); border-bottom:1px solid var(--ml-border); }
